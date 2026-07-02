@@ -1789,7 +1789,7 @@ function BrandStrip() {
     <div className="border-y border-[#e6c79c]/25 bg-[#fafaf8] overflow-hidden py-4 sm:py-5">
       <motion.div
         animate={{ x: "-50%" }}
-        transition={{ duration: 26, repeat: Infinity, ease: "linear" }}
+        transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
         className="flex whitespace-nowrap shrink-0"
       >
         {[0, 1].map((copy) => (
