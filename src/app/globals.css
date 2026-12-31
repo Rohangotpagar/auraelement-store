@@ -196,6 +196,8 @@ main {
 /* Announcement and navigation */
 
 .announcement {
+  width: 100%;
+  max-width: 100%;
   height: 35px;
   overflow: hidden;
   background: var(--ink);
@@ -210,13 +212,16 @@ main {
   display: flex;
   width: max-content;
   height: 100%;
-  animation: marquee 28s linear infinite;
+  animation: marquee 32s linear infinite;
+  will-change: transform;
 }
 
 .announcement__group {
   display: flex;
+  min-width: 100vw;
   flex-shrink: 0;
   align-items: center;
+  justify-content: space-around;
   height: 100%;
 }
 
@@ -234,8 +239,15 @@ main {
   font-style: normal;
 }
 
+@media (hover: hover) {
+  .announcement:hover .announcement__track {
+    animation-play-state: paused;
+  }
+}
+
 @keyframes marquee {
-  to { transform: translateX(-50%); }
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
 }
 
 .site-header {
@@ -2536,6 +2548,11 @@ main {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .announcement__track {
+    animation: none;
+    transform: none;
   }
 
   *,
