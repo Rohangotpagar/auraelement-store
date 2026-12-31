@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { ProductCard } from "@/components/product-card";
 import { products } from "@/data/products";
-import { site } from "@/lib/site";
+import { defaultOgImage, site } from "@/lib/site";
 
 const moodCards = [
   {
@@ -66,18 +66,29 @@ const faqs = [
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Long-Lasting Parfum-Grade Fragrances | Aura Element",
+    absolute: "Aura Element Perfume | Long-Lasting Apparel Perfumes India",
   },
   description:
-    "Shop four long-lasting, parfum-grade fragrances with 25% oil concentration. Find your scent and get any two eligible bottles for ₹999.",
+    "Shop Aura Element Perfume — handcrafted, long-lasting apparel perfumes with 25% oil concentration engineered for all-day persistence on clothes. Made in India.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Aura Element | Wear Your Story",
-    description:
-      "Four signature fragrances. Twenty-five percent oil concentration. Any two eligible bottles for ₹999.",
+    type: "website",
+    locale: "en_IN",
     url: "/",
+    siteName: "Aura Element",
+    title: "Aura Element Perfume | Long-Lasting Apparel Perfumes India",
+    description:
+      "Shop Aura Element Perfume — handcrafted, long-lasting apparel perfumes with 25% oil concentration engineered for all-day persistence on clothes. Made in India.",
+    images: [
+      {
+        url: defaultOgImage,
+        width: 1200,
+        height: 630,
+        alt: "Aura Element Perfume",
+      },
+    ],
   },
 };
 
@@ -91,8 +102,9 @@ export default function HomePage() {
             Find the scent that feels like <em>you.</em>
           </h1>
           <p className="hero__lead">
-            Four distinct signatures. Twenty-five percent oil concentration.
-            One very easy way to make an entrance.
+            Aura Element Perfume is made with 25% oil concentration for
+            long-lasting wear on clothes. Four distinct signatures, one very
+            easy way to make an entrance.
           </p>
           <div className="hero__actions">
             <Link className="button button--dark" href="/products">

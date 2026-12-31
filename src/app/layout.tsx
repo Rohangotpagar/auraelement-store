@@ -24,17 +24,19 @@ const body = Jost({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL("https://www.auraelement.in"),
   title: {
-    default: "Aura Element | Long-Lasting Parfum-Grade Fragrances",
-    template: "%s | Aura Element",
+    default: "Aura Element Perfume | Long-Lasting Apparel Perfumes India",
+    template: "%s | Aura Element Perfume",
   },
-  description: site.description,
+  description:
+    "Shop Aura Element Perfume — handcrafted, long-lasting apparel perfumes with 25% oil concentration engineered for all-day persistence on clothes. Made in India.",
   applicationName: site.name,
   authors: [{ name: site.name, url: siteUrl }],
   creator: site.name,
   publisher: site.name,
   keywords: [
+    "Aura Element Perfume",
     "Aura Element",
     "long lasting perfume",
     "parfum grade fragrance",
@@ -50,8 +52,9 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: siteUrl,
     siteName: site.name,
-    title: "Aura Element | Wear Your Story",
-    description: site.description,
+    title: "Aura Element Perfume | Long-Lasting Apparel Perfumes India",
+    description:
+      "Shop Aura Element Perfume — handcrafted, long-lasting apparel perfumes with 25% oil concentration engineered for all-day persistence on clothes. Made in India.",
     images: [
       {
         url: defaultOgImage,
@@ -63,8 +66,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Aura Element | Wear Your Story",
-    description: site.description,
+    title: "Aura Element Perfume | Long-Lasting Apparel Perfumes India",
+    description:
+      "Shop Aura Element Perfume — handcrafted, long-lasting apparel perfumes with 25% oil concentration engineered for all-day persistence on clothes. Made in India.",
     images: [defaultOgImage],
   },
   robots: {
