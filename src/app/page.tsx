@@ -49,7 +49,7 @@ const faqs = [
   {
     question: "Can I mix fragrances in the bundle offer?",
     answer:
-      "Yes. Add any two eligible bottles to your bag and the two-for-₹1,199 price is applied automatically. You can choose different scents.",
+      "Yes. Add any two eligible bottles to your bag and the two-for-₹999 price is applied automatically. You can choose different scents.",
   },
   {
     question: "How long will my fragrance last?",
@@ -109,8 +109,8 @@ export default function HomePage() {
           />
           <div className="hero__offer">
             <span>The easy yes</span>
-            <strong>Any 2 for ₹1,199</strong>
-            <small>Mix, match and save ₹399.</small>
+            <strong>Any 2 for ₹999</strong>
+            <small>Mix, match and save ₹599.</small>
           </div>
         </div>
       </section>
@@ -141,7 +141,7 @@ export default function HomePage() {
             <h2>Pick your signature.</h2>
           </div>
           <p>
-            Each bottle is ₹799. Add any two and pay ₹1,199.
+            Each bottle is ₹799. Add any two and pay ₹999.
             <Link href="/products">
               Shop all <ArrowRight size={15} />
             </Link>
@@ -167,10 +167,10 @@ export default function HomePage() {
             <ArrowRight size={17} />
           </Link>
         </div>
-        <div className="bundle-banner__price" aria-label="Any two bottles for 1,199 rupees">
+        <div className="bundle-banner__price" aria-label="Any two bottles for 999 rupees">
           <span>Any 2</span>
-          <strong>₹1,199</strong>
-          <small>Save ₹399</small>
+          <strong>₹999</strong>
+          <small>Save ₹599</small>
         </div>
       </section>
 

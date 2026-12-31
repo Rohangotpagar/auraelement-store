@@ -2,11 +2,11 @@ import type { Product } from "./products";
 
 export const store = {
   bundleQuantity: 2,
-  bundlePrice: 1199,
+  bundlePrice: 999,
   singleBottleDeliveryFee: 70,
   freeDeliveryFromQuantity: 2,
   currency: "INR",
-  offerLabel: "Any 2 for ₹1,199",
+  offerLabel: "Any 2 for ₹999",
 };
 
 export type CartLine = {

@@ -7,14 +7,14 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: "Shop All Fragrances",
   description:
-    "Shop Ocean Rush, Primal Storm, Velvet Blossom and Rio Glow. Long-lasting parfum-grade fragrances at ₹799, or any two for ₹1,199.",
+    "Shop Ocean Rush, Primal Storm, Velvet Blossom and Rio Glow. Long-lasting parfum-grade fragrances at ₹799, or any two for ₹999.",
   alternates: {
     canonical: "/products",
   },
   openGraph: {
     title: "Shop Aura Element Fragrances",
     description:
-      "Four signature scents. Twenty-five percent oil concentration. Any two for ₹1,199.",
+      "Four signature scents. Twenty-five percent oil concentration. Any two for ₹999.",
     url: "/products",
   },
 };
@@ -38,7 +38,7 @@ export default async function ProductsPage() {
           <p>
             <strong>{products.length}</strong> fragrances
           </p>
-          <p>Any 2 for ₹1,199 · Free delivery on 2+</p>
+          <p>Any 2 for ₹999 · Free delivery on 2+</p>
         </div>
         {products.length > 0 ? (
           <div className="product-grid">

@@ -35,7 +35,7 @@ export async function generateMetadata({
   }
 
   const title = `${product.title} | ${product.tagline}`;
-  const description = `${product.shortDescription} ${product.volume}, ${product.concentration}% oil concentration. ${formatPrice(product.salePrice)} with the any-2-for-₹1,199 offer.`;
+  const description = `${product.shortDescription} ${product.volume}, ${product.concentration}% oil concentration. ${formatPrice(product.salePrice)} with the any-2-for-₹999 offer.`;
   const url = `/products/${product.slug}`;
 
   return {
@@ -160,9 +160,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
             <p className="tax-note">Inclusive of all taxes.</p>
 
             <div className="offer-box">
-              <strong>Any 2 for ₹1,199</strong>
+              <strong>Any 2 for ₹999</strong>
               <p>
-                Add another eligible fragrance and save ₹399. The offer is
+                Add another eligible fragrance and save ₹599. The offer is
                 applied automatically in your bag.
               </p>
             </div>
@@ -243,7 +243,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
               <span className="eyebrow">Keep exploring</span>
               <h2>Complete your aura.</h2>
             </div>
-            <p>Add any two eligible bottles for ₹1,199.</p>
+            <p>Add any two eligible bottles for ₹999.</p>
           </div>
           <div className="product-grid">
             {related.map((item) => (
