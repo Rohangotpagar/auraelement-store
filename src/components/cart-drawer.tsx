@@ -90,7 +90,7 @@ export function CartDrawer() {
               <p>
                 {pricing.totalQuantity >= 2
                   ? "Bundle pricing and free delivery applied."
-                  : "Add one more eligible fragrance to get any 2 for ₹1,199."}
+                  : "Add one more eligible fragrance to get any 2 for ₹999."}
               </p>
             </div>
 
@@ -208,7 +208,7 @@ export function CartDrawer() {
               </button>
               {quantityToBundle === 1 && pricing.totalQuantity > 0 && (
                 <p className="cart-drawer__hint">
-                  One more bottle unlocks the two-for-₹1,199 offer.
+                  One more bottle unlocks the two-for-₹999 offer.
                 </p>
               )}
             </div>

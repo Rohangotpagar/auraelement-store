@@ -7,9 +7,9 @@ import { useEffect, useState } from "react";
 import { useCart } from "./cart-context";
 
 const links = [
-  { href: "/products", label: "Shop all" },
-  { href: "/#find-your-scent", label: "Find your scent" },
-  { href: "/about", label: "Our story" },
+  { href: "/products", label: "Shop All" },
+  { href: "/find-your-scent", label: "Find Your Scent" },
+  { href: "/our-story", label: "Our Story" },
   { href: "/contact", label: "Contact" },
 ];
 

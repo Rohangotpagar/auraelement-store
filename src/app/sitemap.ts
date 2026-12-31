@@ -7,7 +7,7 @@ export const revalidate = 60;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const products = await getAllProducts();
-  const lastModified = new Date("2026-12-31");
+  const lastModified = new Date();
 
   const staticPages: MetadataRoute.Sitemap = [
     {
@@ -23,7 +23,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.9,
     },
     {
-      url: `${siteUrl}/about`,
+      url: `${siteUrl}/find-your-scent`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: `${siteUrl}/our-story`,
       lastModified,
       changeFrequency: "monthly",
       priority: 0.6,

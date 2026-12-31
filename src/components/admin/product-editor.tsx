@@ -368,7 +368,7 @@ export function ProductEditor({
               checked={form.bundleEligible}
               onChange={(event) => update("bundleEligible", event.target.checked)}
             />
-            Eligible for any 2 for ₹1,199
+            Eligible for any 2 for ₹999
           </label>
         </div>
 

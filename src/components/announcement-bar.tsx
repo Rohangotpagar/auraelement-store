@@ -17,12 +17,14 @@ export function AnnouncementBar() {
             aria-hidden={copy === 1}
             key={copy}
           >
-            {messages.map((message) => (
-              <span key={message}>
-                {message}
-                <i aria-hidden="true">✦</i>
-              </span>
-            ))}
+            {[0, 1, 2].map((repeat) =>
+              messages.map((message, index) => (
+                <span key={`${repeat}-${index}`}>
+                  {message}
+                  <i aria-hidden="true">✦</i>
+                </span>
+              )),
+            )}
           </div>
         ))}
       </div>

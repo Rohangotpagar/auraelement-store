@@ -28,9 +28,9 @@ export function Footer() {
 
         <div className="site-footer__column">
           <h2>Explore</h2>
-          <Link href="/products">Shop all</Link>
-          <Link href="/#find-your-scent">Find your scent</Link>
-          <Link href="/about">Our story</Link>
+          <Link href="/products">Shop All</Link>
+          <Link href="/find-your-scent">Find Your Scent</Link>
+          <Link href="/our-story">Our Story</Link>
           <Link href="/contact">Contact</Link>
         </div>
 
