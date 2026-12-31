@@ -7,14 +7,15 @@ import { products } from "@/data/products";
 export const metadata: Metadata = {
   title: "Our Story",
   description:
-    "Aura Element makes expressive, long-lasting parfum-grade fragrances for everyday wear. Discover the idea behind our four signature scents.",
+    "Meet Aura Element, the Pune fragrance house making expressive, long-lasting parfum-grade scents for everyday wear.",
   alternates: {
-    canonical: "/about",
+    canonical: "/our-story",
   },
   openGraph: {
     title: "The Aura Element Story",
-    description: "Fragrance should stay with you. Meet the idea behind Aura Element.",
-    url: "/about",
+    description:
+      "Fragrance should stay with you. Discover the idea behind Aura Element.",
+    url: "/our-story",
   },
 };
 
@@ -41,7 +42,7 @@ const values = [
   },
 ];
 
-export default function AboutPage() {
+export default function OurStoryPage() {
   return (
     <>
       <section className="about-hero">

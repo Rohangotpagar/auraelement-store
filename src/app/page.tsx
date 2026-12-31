@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -63,6 +64,23 @@ const faqs = [
   },
 ];
 
+export const metadata: Metadata = {
+  title: {
+    absolute: "Long-Lasting Parfum-Grade Fragrances | Aura Element",
+  },
+  description:
+    "Shop four long-lasting, parfum-grade fragrances with 25% oil concentration. Find your scent and get any two eligible bottles for ₹999.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: "Aura Element | Wear Your Story",
+    description:
+      "Four signature fragrances. Twenty-five percent oil concentration. Any two eligible bottles for ₹999.",
+    url: "/",
+  },
+};
+
 export default function HomePage() {
   return (
     <>
@@ -81,7 +99,7 @@ export default function HomePage() {
               Shop all fragrances
               <ArrowRight size={17} />
             </Link>
-            <Link className="button button--text" href="#find-your-scent">
+            <Link className="button button--text" href="/find-your-scent">
               Find your match
               <ChevronRight size={17} />
             </Link>
@@ -236,7 +254,7 @@ export default function HomePage() {
               <Check size={17} /> Made for skin and clothing
             </li>
           </ul>
-          <Link className="button button--outline" href="/about">
+          <Link className="button button--outline" href="/our-story">
             Read our story
             <ArrowRight size={17} />
           </Link>
