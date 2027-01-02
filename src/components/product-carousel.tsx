@@ -7,6 +7,7 @@ import { ProductCard } from "./product-card";
 
 export function ProductCarousel({ products }: { products: Product[] }) {
   const trackRef = useRef<HTMLDivElement>(null);
+  const animationRef = useRef<number | null>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
 
@@ -35,6 +36,14 @@ export function ProductCarousel({ products }: { products: Product[] }) {
     };
   }, [updateArrows, products.length]);
 
+  useEffect(() => {
+    return () => {
+      if (animationRef.current !== null) {
+        window.cancelAnimationFrame(animationRef.current);
+      }
+    };
+  }, []);
+
   function scroll(direction: -1 | 1) {
     const track = trackRef.current;
     if (!track) return;
@@ -42,8 +51,42 @@ export function ProductCarousel({ products }: { products: Product[] }) {
     const card = track.querySelector<HTMLElement>("[data-carousel-item]");
     const gap = Number.parseFloat(window.getComputedStyle(track).columnGap) || 0;
     const distance = card ? card.offsetWidth + gap : track.clientWidth * 0.8;
+    const start = track.scrollLeft;
+    const target = Math.max(
+      0,
+      Math.min(
+        start + direction * distance,
+        track.scrollWidth - track.clientWidth,
+      ),
+    );
 
-    track.scrollBy({ left: direction * distance, behavior: "smooth" });
+    if (Math.abs(target - start) < 1) return;
+
+    if (animationRef.current !== null) {
+      window.cancelAnimationFrame(animationRef.current);
+    }
+
+    const duration = 850;
+    const startTime = window.performance.now();
+
+    const step = (now: number) => {
+      const progress = Math.min((now - startTime) / duration, 1);
+      const eased =
+        progress < 0.5
+          ? 4 * progress * progress * progress
+          : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+
+      track.scrollLeft = start + (target - start) * eased;
+
+      if (progress < 1) {
+        animationRef.current = window.requestAnimationFrame(step);
+      } else {
+        animationRef.current = null;
+        updateArrows();
+      }
+    };
+
+    animationRef.current = window.requestAnimationFrame(step);
   }
 
   return (
