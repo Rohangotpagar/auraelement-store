@@ -2911,3 +2911,106 @@ main {
     width: 100%;
   }
 }
+
+/* ─── Homepage product carousel ───────────────────────────────────────────── */
+
+.product-carousel {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 58px minmax(0, 1fr) 58px;
+  gap: 16px;
+}
+
+.product-carousel__track {
+  display: grid;
+  overflow-x: auto;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 48px) / 4);
+  gap: 16px;
+  padding: 4px 0 18px;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: inline mandatory;
+  scrollbar-width: none;
+}
+
+.product-carousel__track::-webkit-scrollbar {
+  display: none;
+}
+
+.product-carousel__item {
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.product-carousel__arrow {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  background: var(--ink);
+  color: white;
+  transition: background 160ms ease, color 160ms ease, opacity 160ms ease,
+    transform 160ms ease;
+}
+
+.product-carousel__arrow:hover:not(:disabled) {
+  border-color: var(--lime);
+  background: var(--lime);
+  color: var(--ink);
+  transform: scale(1.06);
+}
+
+.product-carousel__arrow:disabled {
+  cursor: default;
+  opacity: 0.25;
+}
+
+@media (max-width: 1100px) {
+  .product-carousel__track {
+    grid-auto-columns: calc((100% - 32px) / 3);
+  }
+}
+
+@media (max-width: 900px) {
+  .product-carousel__track {
+    grid-auto-columns: calc((100% - 16px) / 2);
+  }
+}
+
+@media (max-width: 640px) {
+  .product-carousel {
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    gap: 8px;
+  }
+
+  .product-carousel__track {
+    grid-auto-columns: 100%;
+    gap: 10px;
+  }
+
+  .product-carousel__arrow {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+.admin-editor__header p {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 300;
+}
+
+.admin-hero-preview {
+  margin: 18px 0;
+}
+
+.admin-hero-preview img {
+  display: block;
+  width: 100%;
+  max-height: 340px;
+  border: 1px solid var(--line);
+  object-fit: cover;
+}

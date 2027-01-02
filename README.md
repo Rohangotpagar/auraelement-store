@@ -37,6 +37,20 @@ The product appears in the collection and gets its own SEO-friendly product URL,
 
 Use **Import current website products** on the admin dashboard to copy the original four fragrances into Supabase for editing.
 
+## Edit the homepage hero
+
+Run `supabase/hero-settings.sql` once in the Supabase SQL Editor. It creates the `site_settings` table and its security policies.
+
+Then open `/admin` and click **Homepage hero** to edit:
+
+- Eyebrow and headline text
+- The italic highlighted words
+- Hero description
+- Offer label, title and subtitle
+- Hero image, including upload from your device
+
+Save the form and the homepage will refresh from Supabase within about a minute. New products saved in the admin also appear automatically in the homepage **Pick your signature** carousel.
+
 ### Without Supabase
 
 The storefront continues to use the original catalog in `src/data/products.ts`. Copy a product object, give it a unique `id` and `slug`, and update its details. This is the developer fallback, not the recommended long-term admin workflow.
@@ -98,6 +112,8 @@ See `.env.example` for the complete list. Never commit `.env`, `.env.local` or r
 - Responsive storefront and product pages
 - Persistent cart with automatic bundle pricing
 - Supabase admin login, product CRUD and image uploads
+- Editable homepage hero text and image
+- Scrollable homepage product carousel
 - Razorpay order creation, signature verification and amount checks
 - Supabase order storage after verified payment
 - SEO metadata, canonical URLs, structured data, sitemap and robots

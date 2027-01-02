@@ -2,12 +2,20 @@
 "use client";
 
 import Link from "next/link";
-import { LogOut, Pencil, Plus, RefreshCw, Trash2, Upload } from "lucide-react";
+import { Image as ImageIcon, LogOut, Pencil, Plus, RefreshCw, Trash2, Upload } from "lucide-react";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { products as staticProducts, type Product } from "@/data/products";
+import {
+  defaultSiteSettings,
+  rowToSiteSettings,
+  siteSettingsToRow,
+  type SiteSettings,
+  type SiteSettingsRow,
+} from "@/data/site-settings";
 import { productToRow, rowToProduct, type ProductRow } from "@/lib/product-mapper";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import { supabaseConfigured } from "@/lib/supabase/config";
+import { HeroEditor } from "./hero-editor";
 import { ProductEditor } from "./product-editor";
 
 type AdminStatus = "loading" | "admin" | "denied";
@@ -17,6 +25,12 @@ export function AdminDashboard() {
   const [session, setSession] = useState<unknown>(null);
   const [adminStatus, setAdminStatus] = useState<AdminStatus>("loading");
   const [products, setProducts] = useState<Product[]>([]);
+  const [heroSettings, setHeroSettings] = useState<SiteSettings>(
+    defaultSiteSettings,
+  );
+  const [heroEditorOpen, setHeroEditorOpen] = useState(false);
+  const [savingHero, setSavingHero] = useState(false);
+  const [heroError, setHeroError] = useState("");
   const [editorProduct, setEditorProduct] = useState<Product | null | undefined>(
     undefined,
   );
@@ -41,6 +55,24 @@ export function AdminDashboard() {
       setProducts(((data ?? []) as ProductRow[]).map(rowToProduct));
     }
     setLoadingProducts(false);
+  }, [supabase]);
+
+  const loadSiteSettings = useCallback(async () => {
+    if (!supabase) return;
+    const { data, error: settingsError } = await supabase
+      .from("site_settings")
+      .select("*")
+      .eq("id", "home")
+      .maybeSingle();
+
+    if (settingsError) {
+      setHeroError(
+        `Homepage settings are not ready: ${settingsError.message}. Run supabase/hero-settings.sql in Supabase.`,
+      );
+    } else {
+      setHeroSettings(rowToSiteSettings(data as SiteSettingsRow | null));
+      setHeroError("");
+    }
   }, [supabase]);
 
   useEffect(() => {
@@ -77,13 +109,16 @@ export function AdminDashboard() {
 
       const allowed = data === true;
       setAdminStatus(allowed ? "admin" : "denied");
-      if (allowed) void loadProducts();
+      if (allowed) {
+        void loadProducts();
+        void loadSiteSettings();
+      }
     });
 
     return () => {
       active = false;
     };
-  }, [supabase, session, loadProducts]);
+  }, [supabase, session, loadProducts, loadSiteSettings]);
 
   async function handleLogin(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -105,6 +140,7 @@ export function AdminDashboard() {
     if (!supabase) return;
     await supabase.auth.signOut();
     setEditorProduct(undefined);
+    setHeroEditorOpen(false);
   }
 
   async function handleSave(product: Product) {
@@ -124,6 +160,26 @@ export function AdminDashboard() {
       await loadProducts();
     }
     setSaving(false);
+  }
+
+  async function handleSaveHero(settings: SiteSettings) {
+    if (!supabase) return;
+    setSavingHero(true);
+    setError("");
+
+    const { error: saveError } = await supabase
+      .from("site_settings")
+      .upsert({ id: "home", ...siteSettingsToRow(settings) });
+
+    if (saveError) {
+      setHeroError(saveError.message);
+      setError(saveError.message);
+    } else {
+      setHeroSettings(settings);
+      setHeroError("");
+      setHeroEditorOpen(false);
+    }
+    setSavingHero(false);
   }
 
   async function handleDelete(product: Product) {
@@ -158,7 +214,7 @@ export function AdminDashboard() {
     setImporting(false);
   }
 
-  async function handleUpload(file: File) {
+  async function handleUpload(file: File, folder = "products") {
     if (!supabase) throw new Error("Supabase is not configured.");
     const extension = file.name.split(".").pop()?.toLowerCase() || "jpg";
     const safeName = file.name
@@ -166,7 +222,7 @@ export function AdminDashboard() {
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "-")
       .slice(0, 50);
-    const path = `products/${Date.now()}-${safeName}.${extension}`;
+    const path = `${folder}/${Date.now()}-${safeName}.${extension}`;
 
     const { error: uploadError } = await supabase.storage
       .from("product-images")
@@ -268,8 +324,11 @@ export function AdminDashboard() {
           <Link className="button button--outline" href="/products">
             View store
           </Link>
-          <button className="button button--outline" type="button" onClick={loadProducts}>
+          <button className="button button--outline" type="button" onClick={() => { void loadProducts(); void loadSiteSettings(); }}>
             <RefreshCw size={15} /> Refresh
+          </button>
+          <button className="button button--outline" type="button" onClick={() => setHeroEditorOpen(true)}>
+            <ImageIcon size={15} /> Homepage hero
           </button>
           <button className="button button--dark" type="button" onClick={() => setEditorProduct(null)}>
             <Plus size={16} /> Add product
@@ -281,6 +340,17 @@ export function AdminDashboard() {
       </div>
 
       {error && <p className="admin-alert admin-alert--error">{error}</p>}
+
+      {heroEditorOpen && (
+        <HeroEditor
+          settings={heroSettings}
+          saving={savingHero}
+          error={heroError}
+          onSave={handleSaveHero}
+          onCancel={() => setHeroEditorOpen(false)}
+          onUpload={handleUpload}
+        />
+      )}
 
       {editorProduct !== undefined && (
         <ProductEditor
