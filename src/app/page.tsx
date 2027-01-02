@@ -10,8 +10,10 @@ import {
   PackageCheck,
   Sparkles,
 } from "lucide-react";
-import { ProductCard } from "@/components/product-card";
+import { ProductCarousel } from "@/components/product-carousel";
 import { products } from "@/data/products";
+import { getAllProducts } from "@/lib/products";
+import { getSiteSettings } from "@/lib/site-settings";
 import { defaultOgImage, site } from "@/lib/site";
 
 const moodCards = [
@@ -92,20 +94,23 @@ export const metadata: Metadata = {
   },
 };
 
-export default function HomePage() {
+export const revalidate = 60;
+
+export default async function HomePage() {
+  const [storeProducts, hero] = await Promise.all([
+    getAllProducts(),
+    getSiteSettings(),
+  ]);
+
   return (
     <>
       <section className="hero">
         <div className="hero__content">
-          <span className="eyebrow">Parfum-grade · Made for every day</span>
+          <span className="eyebrow">{hero.heroEyebrow}</span>
           <h1>
-            Find the scent that feels like <em>you.</em>
+            {hero.heroTitle} <em>{hero.heroTitleEmphasis}</em>
           </h1>
-          <p className="hero__lead">
-            Aura Element Perfume is made with 25% oil concentration for
-            long-lasting wear on clothes. Four distinct signatures, one very
-            easy way to make an entrance.
-          </p>
+          <p className="hero__lead">{hero.heroLead}</p>
           <div className="hero__actions">
             <Link className="button button--dark" href="/products">
               Shop all fragrances
@@ -130,7 +135,7 @@ export default function HomePage() {
 
         <div className="hero__visual">
           <Image
-            src={site.heroImage}
+            src={hero.heroImage}
             alt="Aura Element fragrance collection"
             fill
             priority
@@ -138,9 +143,9 @@ export default function HomePage() {
             className="hero__image"
           />
           <div className="hero__offer">
-            <span>The easy yes</span>
-            <strong>Any 2 for ₹999</strong>
-            <small>Mix, match and save ₹599.</small>
+            <span>{hero.heroOfferLabel}</span>
+            <strong>{hero.heroOfferTitle}</strong>
+            <small>{hero.heroOfferSubtitle}</small>
           </div>
         </div>
       </section>
@@ -177,11 +182,7 @@ export default function HomePage() {
             </Link>
           </p>
         </div>
-        <div className="product-grid">
-          {products.map((product) => (
-            <ProductCard key={product.slug} product={product} />
-          ))}
-        </div>
+        <ProductCarousel products={storeProducts} />
       </section>
 
       <section className="bundle-banner">

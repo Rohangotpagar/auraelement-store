@@ -42,7 +42,7 @@ type ProductEditorProps = {
   saving: boolean;
   onSave: (product: Product) => Promise<void>;
   onCancel: () => void;
-  onUpload: (file: File) => Promise<string>;
+  onUpload: (file: File, folder?: string) => Promise<string>;
 };
 
 export function ProductEditor({
@@ -101,7 +101,7 @@ export function ProductEditor({
     setUploading(true);
     setError("");
     try {
-      const urls = await Promise.all(Array.from(files).map(onUpload));
+      const urls = await Promise.all(Array.from(files).map((file) => onUpload(file)));
       update("gallery", [...form.gallery, ...urls]);
     } catch (uploadError) {
       setError(
